@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from "react";
 const ALT =
   "Emily sits at the kitchen table with her iPad, Bible and journal while Heather stands behind her with a mug; both look up and smile";
 
-// Plays the short "they look up and notice you" clip once, fading from a soft
-// haze to full colour, then rests on its last frame. Falls back to the still
+// Plays the approved opening once at full clarity, then rests on its last frame.
+// Falls back to the still
 // photo when motion is reduced, autoplay is blocked, or the video fails.
 export default function HeroMedia() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -44,15 +44,15 @@ export default function HeroMedia() {
       ) : (
         <video
           ref={videoRef}
-          className={mode === "playing" ? "hero-video is-playing" : "hero-video"}
+          className="hero-video"
+          style={{ opacity: mode === "playing" ? 1 : 0 }}
           muted
           playsInline
           preload="auto"
           aria-label={ALT}
           onError={() => setMode("still")}
         >
-          <source src="/video/hero.webm" type="video/webm" />
-          <source src="/video/hero.mp4" type="video/mp4" />
+          <source src="/video/AHT_opening_smooth_transition_15s.mp4" type="video/mp4" />
         </video>
       )}
       <noscript>
