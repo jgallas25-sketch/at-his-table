@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Built from the verified media parts before dev/build.
+/public/video/AHT_opening_bright_smile_silent_15s.mp4

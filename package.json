@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/update-image-versions.mjs && next dev",
-    "build": "node scripts/update-image-versions.mjs && next build",
+    "dev": "node scripts/prepare-hero-video.mjs && node scripts/update-image-versions.mjs && next dev",
+    "build": "node scripts/prepare-hero-video.mjs && node scripts/update-image-versions.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "generate:photos": "node scripts/generate-placeholders.mjs",
