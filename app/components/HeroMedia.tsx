@@ -52,7 +52,7 @@ export default function HeroMedia() {
           aria-label={ALT}
           onError={() => setMode("still")}
         >
-          <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3F0QoPgZBOkWEuVFH5CmKCoX8Q3/446cb782-eae4-44f2-8386-7c96f31975ef.mp4" type="video/mp4" />
+          <source src="/video/AHT_much_better_slight_glance_silent_15s.mp4" type="video/mp4" />
         </video>
       )}
       <noscript>
