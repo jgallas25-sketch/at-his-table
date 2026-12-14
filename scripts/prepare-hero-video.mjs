@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const bundle = resolve(root, "assets/hero-video/bright-smile-20261213");
+const bundle = resolve(root, "assets/hero-video/smooth-finish-20261213");
 const manifest = JSON.parse(await readFile(resolve(bundle, "manifest.json"), "utf8"));
 const output = resolve(root, manifest.output);
 if (!output.startsWith(resolve(root, "public/video") + "/")) {
@@ -23,3 +23,4 @@ if (bytes.length !== manifest.size || sha256 !== manifest.sha256) {
 await mkdir(dirname(output), { recursive: true });
 await writeFile(output, bytes);
 console.log("Prepared approved silent hero video (" + bytes.length + " bytes).");
+

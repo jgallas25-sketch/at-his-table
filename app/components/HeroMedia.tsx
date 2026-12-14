@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from "react";
 const ALT =
   "Emily sits at the kitchen table with her iPad, Bible and journal while Heather stands behind her with a mug; Heather looks up with a bright, welcoming smile.";
 
-const VIDEO = "/video/AHT_opening_bright_smile_silent_15s.mp4";
-const POSTER = "/images/AHT_opening_bright_smile_final.jpg";
+const VIDEO = "/video/AHT_Heather_smooth_finish_15s.mp4";
+const POSTER = "/images/AHT_Heather_smooth_finish_final.jpg";
 
 // Play the silent opening once, then keep its matching final smile on screen.
 // A real still also survives browsers releasing the video surface offscreen.
