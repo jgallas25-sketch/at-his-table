@@ -20,19 +20,14 @@ export default function HeroMedia() {
     if (!v) return;
 
     let active = true;
-    let settled = false;
     let started = false;
     const showStill = () => {
-      if (!active || settled) return;
-      settled = true;
+      if (!active) return;
       v.pause();
       setMode("still");
     };
     const onPlaying = () => {
-      if (!active || settled) {
-        v.pause();
-        return;
-      }
+      if (!active) return;
       started = true;
       setMode("playing");
     };
@@ -64,24 +59,31 @@ export default function HeroMedia() {
     };
   }, []);
 
+  const replay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    v.currentTime = 0;
+    v.play().catch(() => setMode("still"));
+  };
+
   return (
     <>
       <img src={POSTER} alt={ALT} aria-hidden={mode === "playing"} />
-      {mode !== "still" && (
-        <video
-          ref={videoRef}
-          className="hero-video"
-          style={{ opacity: mode === "playing" ? 1 : 0 }}
-          muted
-          playsInline
-          preload="auto"
-          poster={POSTER}
-          aria-label={ALT}
-          aria-hidden={mode !== "playing"}
-        >
-          <source src={VIDEO} type="video/mp4" />
-        </video>
-      )}
+      <video
+        ref={videoRef}
+        className="hero-video"
+        style={{ opacity: mode === "playing" ? 1 : 0 }}
+        muted
+        playsInline
+        preload="auto"
+        poster={POSTER}
+        aria-label={ALT}
+        aria-hidden={mode !== "playing"}
+      >
+        <source src={VIDEO} type="video/mp4" />
+      </video>
+      {mode === "still" && <button type="button" className="hero-replay" onClick={replay}>↻ Replay opening</button>}
     </>
   );
 }

@@ -14,29 +14,16 @@ export default function Home() {
       <SiteHeader />
       <main>
         {/* ── Hero ─────────────────────────────────── */}
-        <section id="top" className="hero">
+        <section id="top" className="hero hero-journal">
           <div className="hero-copy">
-            <p className="eyebrow">A devotional journal built around you</p>
-            <p className="display" style={{ fontStyle: "italic", fontSize: "clamp(19px, 1.7vw, 23px)", lineHeight: 1.45, color: "var(--ink-soft)", maxWidth: 580 }}>
-              You carry everyone&rsquo;s schedule, everyone&rsquo;s needs &mdash; and your time with God keeps getting
-              squeezed out.
-            </p>
-            <h1 className="display h1" style={{ maxWidth: 640 }}>
-              There&rsquo;s a seat at His table with your name on it.
+            <h1 className="display h1">
+              There&rsquo;s a seat<br className="desktop-break" /> at His table<br className="desktop-break" /> <em>just for you.</em>
             </h1>
-            <p className="lead" style={{ maxWidth: 580 }}>
-              Not another planner. A daily walk built around your life &mdash; your season, your story, what
-              you&rsquo;re carrying right now &mdash; and pointed toward Him.
-            </p>
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 24 }}>
-              <Link href="/your-story" className="btn">
-                Take Your Seat <span aria-hidden="true">→</span>
-              </Link>
-              <Link href="/today?sample=1" className="link-arrow">Try a Sample Day</Link>
-            </div>
+            <p className="lead">A daily devotional journal that makes room for time with Jesus.</p>
+            <Link href="/today?sample=1" className="btn">Try a Sample Day <span aria-hidden="true">→</span></Link>
           </div>
           <div className="hero-photo">
-            <HeroMedia />
+            <div className="hero-media-frame"><HeroMedia /></div>
           </div>
         </section>
 

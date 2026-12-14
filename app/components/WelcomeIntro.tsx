@@ -26,7 +26,7 @@ export default function WelcomeIntro({ full = false }: { full?: boolean }) {
   const Heading = full ? "h1" : "h2";
   return <section id="story" className="section welcome-intro" aria-labelledby="welcome-title">
     <div className="wrap stack" style={{ gap: 28 }}>
-      <header className="welcome-heading"><p className="eyebrow">{full ? "The Series · Introduction" : "First time here?"}</p><Heading id="welcome-title" className="display h2">{full ? "Let Heather show you." : <Link href="/welcome" className="welcome-title-link">Let Heather show you.</Link>}</Heading><p className="lead">A little time. An open heart. A place to begin.</p></header>
+      <header className="welcome-heading"><p className="eyebrow">{full ? "The Series · Introduction" : "First time here?"}</p><Heading id="welcome-title" className="display h2">{full ? "Start here." : <Link href="/welcome" className="welcome-title-link">Start here.</Link>}</Heading><p className="lead">A little time. An open heart. A place to begin.</p></header>
       {full && <IntroVideo />}
       {full ? <div className="welcome-conversation"><Conversation /></div> : (
         <Link href="/welcome" className="welcome-conversation welcome-conversation-link">
