@@ -1,89 +1,100 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
 
-const ALT =
-  "Emily sits at the kitchen table with her iPad, Bible and journal while Heather stands behind her with a mug; Heather looks up with a bright, welcoming smile.";
-
-const VIDEO = "/video/AHT_Morning_Welcome_Silent_24s_480p.mp4";
+const VIDEO = "/video/AHT_Morning_Welcome_Silent_24s_1080p.mp4";
 const POSTER = "/images/AHT_Morning_Welcome_Steady_Smile_Final.jpg";
+const ALT = "Emily opens At His Table on her iPad, then Heather and Emily look up and smile.";
+type Mode = "loading" | "playing" | "paused" | "ended" | "still";
 
-// Play the silent opening once, then keep its matching final smile on screen.
-// A real still also survives browsers releasing the video surface offscreen.
 export default function HeroMedia() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [mode, setMode] = useState<"loading" | "playing" | "still">("loading");
+  const film = useRef<HTMLVideoElement>(null);
+  const lastFrame = useRef<HTMLCanvasElement>(null);
+  const [mode, setMode] = useState<Mode>("loading");
 
   useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-
+    const video = film.current;
+    if (!video) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let active = true;
-    let started = false;
-    const showStill = () => {
+    const fallback = () => {
       if (!active) return;
-      v.pause();
+      video.pause();
       setMode("still");
     };
-    const onPlaying = () => {
-      if (!active) return;
-      started = true;
-      setMode("playing");
-    };
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const timer = setTimeout(showStill, 0);
-      return () => {
-        active = false;
-        clearTimeout(timer);
-      };
+    const onPreferenceChange = () => { if (motion.matches) fallback(); };
+    motion.addEventListener("change", onPreferenceChange);
+    // Try inline playback once. Leave the play button available in Low Power Mode.
+    if (motion.matches) {
+      queueMicrotask(fallback);
+    } else {
+      video.muted = true;
+      void video.play().catch(fallback);
     }
-
-    v.muted = true;
-    v.addEventListener("playing", onPlaying);
-    v.addEventListener("ended", showStill);
-    v.addEventListener("error", showStill);
-    v.play().catch(showStill);
-    const giveUp = setTimeout(() => {
-      if (!started) showStill();
-    }, 10000);
-
     return () => {
       active = false;
-      v.removeEventListener("playing", onPlaying);
-      v.removeEventListener("ended", showStill);
-      v.removeEventListener("error", showStill);
-      clearTimeout(giveUp);
-      v.pause();
+      motion.removeEventListener("change", onPreferenceChange);
+      video.pause();
     };
   }, []);
 
-  const replay = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = true;
-    v.currentTime = 0;
-    v.play().catch(() => setMode("still"));
-  };
+  // Freeze the actual HD closing frame so that scrolling offscreen and back
+  // cannot swap the greeting for the opening frame on a mobile browser.
+  function finish() {
+    const video = film.current;
+    const canvas = lastFrame.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx || !video?.videoWidth || video.readyState < 2) {
+      setMode("still");
+      return;
+    }
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    ctx.drawImage(video, 0, 0);
+    setMode("ended");
+  }
 
+  function toggle() {
+    const video = film.current;
+    if (!video) return;
+    if (!video.paused && !video.ended) {
+      video.pause();
+      return;
+    }
+    if (video.error) video.load();
+    if (mode === "ended" || mode === "still") video.currentTime = 0;
+    video.muted = true;
+    void video.play().catch(() => setMode("still"));
+  }
+
+  const playing = mode === "playing";
+  const label = playing ? "Pause film" : mode === "ended" ? "Replay film" : "Play film";
   return (
-    <>
-      <img src={POSTER} alt={ALT} aria-hidden={mode === "playing"} />
+    <figure className="hero-media-frame" aria-label={ALT}>
       <video
-        ref={videoRef}
-        className="hero-video"
-        style={{ opacity: mode === "playing" ? 1 : 0 }}
+        ref={film}
+        src={VIDEO}
+        aria-hidden="true"
         muted
         playsInline
-        preload="auto"
-        poster={POSTER}
-        aria-label={ALT}
-        aria-hidden={mode !== "playing"}
-      >
-        <source src={VIDEO} type="video/mp4" />
-      </video>
-      {mode === "still" && <button type="button" className="hero-replay" onClick={replay}>↻ Replay opening</button>}
-    </>
+        preload="none"
+        onPlaying={() => setMode("playing")}
+        onPause={() => setMode(previous => previous === "playing" ? "paused" : previous)}
+        onEnded={finish}
+        onError={() => setMode("still")}
+      />
+      <canvas ref={lastFrame} aria-hidden="true" hidden={mode !== "ended"} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={POSTER} alt="" hidden={mode !== "still"} />
+      <button className="hero-control" type="button" aria-label={label}
+        data-playing={playing} onClick={toggle}>
+        <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
+          {playing ? <path d="M4 3h4v14H4zM12 3h4v14h-4z" /> :
+            mode === "ended" ? <path d="M3.2 8A7.1 7.1 0 1 1 4.1 14M3.1 3.3V8h4.8"
+              fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" /> :
+            <path d="M5 3L16 10 5 17z" />}
+        </svg>
+      </button>
+    </figure>
   );
 }

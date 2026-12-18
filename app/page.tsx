@@ -1,3 +1,5 @@
+import "./landing.css";
+import type { Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import WelcomeIntro from "./components/WelcomeIntro";
@@ -8,29 +10,29 @@ import { examplePairs, moreWomen, rhythm, seasons } from "./lib/content";
 
 /* eslint-disable @next/next/no-img-element */
 
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
 export default function Home() {
   return (
-    <>
-      <SiteHeader />
+    <div className="landing">
+      <SiteHeader collapsible />
       <main>
         {/* ── Hero ─────────────────────────────────── */}
-        <section id="top" className="hero hero-journal">
+        <section id="top" className="hero-journal">
           <div className="hero-copy">
             <h1 className="display h1">
-              There&rsquo;s a seat<br className="desktop-break" /> at His table<br className="desktop-break" /> <em>just for you.</em>
+              There&rsquo;s a seat<br className="desktop-break" /> at His table<br /> <em>just for you.</em>
             </h1>
-            <p className="lead">A daily devotional journal that makes room for time with Jesus.</p>
+            <p className="lead">A daily devotional journal that makes<br className="mobile-break" /> room for time with Jesus.</p>
             <Link href="/today?sample=1" className="btn">Try a Sample Day <span aria-hidden="true">→</span></Link>
           </div>
-          <div className="hero-photo">
-            <div className="hero-media-frame"><HeroMedia /></div>
-          </div>
+          <HeroMedia />
         </section>
 
         <WelcomeIntro />
 
         {/* ── Mission ──────────────────────────────── */}
-        <section id="vision" className="section series">
+        <section id="vision" className="section">
           <div className="wrap split">
             <img
               src="/images/hero-woman-bible.jpg"
@@ -52,14 +54,14 @@ export default function Home() {
                   &ldquo;The LORD your God in your midst, the Mighty One, will save; He will rejoice over you with
                   gladness, He will quiet you with His love, He will rejoice over you with singing.&rdquo;
                 </blockquote>
-                <figcaption style={{ fontSize: 13, letterSpacing: "0.14em", color: "var(--clay)" }}>ZEPHANIAH 3:17 · NKJV</figcaption>
+                <figcaption style={{ fontSize: 13, letterSpacing: "0.14em", color: "var(--terracotta)" }}>ZEPHANIAH 3:17 · NKJV</figcaption>
               </figure>
             </div>
           </div>
         </section>
 
         {/* ── Martha ───────────────────────────────── */}
-        <section id="martha" className="section" style={{ background: "var(--clay)" }}>
+        <section id="martha" className="section" style={{ background: "var(--linen)" }}>
           <div className="wrap stack" style={{ gap: 40 }}>
             <div className="split">
               <img
@@ -68,13 +70,13 @@ export default function Home() {
                 style={{ width: "100%", height: 400, objectFit: "cover", objectPosition: "50% 45%", borderRadius: 12 }}
               />
               <div className="stack">
-                <p className="eyebrow" style={{ color: "#5c2a1a" }}>
+                <p className="eyebrow">
                   Why the table
                 </p>
-                <h2 className="display h2" style={{ color: "var(--clay-ink)" }}>
+                <h2 className="display h2">
                   For every Martha who forgot she was invited to sit.
                 </h2>
-                <p className="lead" style={{ color: "#3a2630" }}>
+                <p className="lead">
                   Martha opened her home to Jesus and then spent the whole visit in the kitchen, carrying it all
                   alone. Jesus didn&rsquo;t love her less for it. He simply called her by name and showed her the
                   better seat. At His Table is for the woman who serves everyone else and quietly wonders when
@@ -90,11 +92,11 @@ export default function Home() {
                 },
                 { q: "“Casting all your care upon Him, for He cares for you.”", ref: "1 Peter 5:7 (NKJV)" },
               ].map((v) => (
-                <figure key={v.ref} style={{ margin: 0, background: "#faf1e8", borderRadius: 10, padding: 32 }}>
-                  <blockquote className="display" style={{ margin: "0 0 14px", fontSize: 23, lineHeight: 1.4, color: "var(--clay-ink)" }}>
+                <figure key={v.ref} style={{ margin: 0, background: "#fff", borderRadius: 10, padding: 32 }}>
+                  <blockquote className="display" style={{ margin: "0 0 14px", fontSize: 23, lineHeight: 1.4, color: "var(--plum)" }}>
                     {v.q}
                   </blockquote>
-                  <figcaption style={{ fontSize: 14, color: "#5c2a1a" }}>{v.ref}</figcaption>
+                  <figcaption style={{ fontSize: 14, color: "var(--terracotta)" }}>{v.ref}</figcaption>
                 </figure>
               ))}
             </div>
@@ -102,7 +104,7 @@ export default function Home() {
         </section>
 
         {/* ── Series ───────────────────────────────── */}
-        <section id="series" className="section series">
+        <section id="series" className="section">
           <div className="wrap stack" style={{ gap: 56 }}>
             <div className="split">
               <div className="player" role="img" aria-label="Emily and Heather at the kitchen table; series coming soon">
@@ -121,7 +123,7 @@ export default function Home() {
             </div>
             <div
               className="grid-auto"
-              style={{ gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 32, borderTop: "1px solid var(--plum-line)", paddingTop: 40 }}
+              style={{ gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 32, borderTop: "1px solid var(--line)", paddingTop: 40 }}
             >
               {[
                 {
@@ -141,7 +143,7 @@ export default function Home() {
                     <p className="display" style={{ fontSize: 26 }}>
                       {c.name}
                     </p>
-                    <p style={{ margin: 0, fontSize: 17, lineHeight: 1.55, color: "#e6dad2" }}>{c.line}</p>
+                    <p style={{ margin: 0, fontSize: 17, lineHeight: 1.55, color: "var(--ink-soft)" }}>{c.line}</p>
                   </div>
                 </div>
               ))}
@@ -170,7 +172,7 @@ export default function Home() {
         </section>
 
         {/* ── Season picker ────────────────────────── */}
-        <section id="seasons" className="section" style={{ textAlign: "center", background: "var(--linen)" }}>
+        <section id="seasons" className="section" style={{ textAlign: "center" }}>
           <div className="wrap stack" style={{ alignItems: "center", gap: 14 }}>
             <h2 className="display h2">Where are you today?</h2>
             <p className="lead">Tap the one that feels most like your life right now. We&rsquo;ll start your story from there.</p>
@@ -287,7 +289,7 @@ export default function Home() {
                   <br />A new calling in later years · Luke 1
                 </p>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: 8 }}>
+              <div className="sample-days">
                 {[
                   ["Mon", "Luke 1:45"],
                   ["Tue", "Luke 1:13"],
@@ -295,7 +297,7 @@ export default function Home() {
                   ["Thu", "Luke 1:41"],
                   ["Fri", "Luke 1:58"],
                 ].map(([d, v]) => (
-                  <div key={d} style={{ border: "1px solid var(--line)", borderRadius: 8, padding: "10px 8px", display: "flex", flexDirection: "column", gap: 6, fontSize: 12 }}>
+                  <div key={d} className="sample-day">
                     <strong style={{ color: "var(--plum)" }}>{d}</strong>
                     <span style={{ color: "var(--terracotta)" }}>{v}</span>
                     <span style={{ height: 6, background: "var(--sand)", borderRadius: 3 }} />
@@ -325,6 +327,6 @@ export default function Home() {
         </section>
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

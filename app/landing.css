@@ -1,0 +1,232 @@
+/* Journal landing page. The devotional and planner use their own theme. */
+.landing {
+  --header-height: 86px;
+  --plum: #4d2741;
+  --plum-dark: #673b58;
+  --terracotta: #814c3b;
+  --terracotta-deep: #754536;
+  --cream: #fff;
+  --linen: #f7f7f8;
+  --sand: #f7f7f8;
+  --sand-deep: #f6f3f6;
+  --blush: #f3eef2;
+  --line: #e8e5e8;
+  --ink: #454047;
+  --ink-soft: #5e575e;
+  --muted: #645c64;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  font: 17px/1.5 var(--font-body);
+  background: #fff;
+}
+.landing section[id] { scroll-margin-top: var(--header-height); }
+.landing .btn {
+  border-radius: 4px;
+  background: var(--plum);
+  font: 600 15px/normal var(--font-body);
+  padding: 13px 25px;
+  min-height: 0;
+  gap: 19px;
+  white-space: nowrap;
+}
+.landing .btn:hover { background: var(--plum-dark); }
+.landing .btn span { font: 24px/1 Georgia, serif; }
+.landing .site-header {
+  height: var(--header-height);
+  background: #fff;
+  border-color: var(--line);
+  padding: 0 4.4%;
+  flex-wrap: nowrap;
+  gap: 18px;
+  backdrop-filter: none;
+}
+.landing .site-header nav {
+  width: auto;
+  padding: 0;
+  order: 0;
+  overflow: visible;
+  gap: clamp(16px, 2.35vw, 46px);
+  font: 16px/normal var(--font-body);
+  white-space: nowrap;
+}
+.landing .site-header nav a { color: var(--ink); }
+.landing .site-header nav a:hover { color: var(--plum); }
+.landing .menu-toggle { display: none; }
+.landing .header-cta .btn { border-radius: 4px; }
+
+/* Use the available screen height and keep all four edges of the film visible. */
+.hero-journal {
+  --hero-height: max(525px, 100vh - var(--header-height));
+  --hero-height: max(525px, 100svh - var(--header-height));
+  min-height: var(--hero-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8vw;
+  background: linear-gradient(90deg, #fff 59%, var(--linen) 59%);
+}
+.hero-copy { width: 36vw; }
+.hero-copy .h1 {
+  font-size: clamp(47px, 5.35vw, 100px);
+  letter-spacing: -.043em;
+  line-height: 1.055;
+}
+.hero-copy em { color: var(--terracotta); white-space: nowrap; }
+.hero-copy .lead {
+  max-width: 22em;
+  margin: 24px 0 32px;
+  font-size: clamp(18px, 1.45vw, 25px);
+  line-height: 1.48;
+}
+.hero-copy .mobile-break { display: none; }
+.hero-media-frame {
+  height: min(calc(var(--hero-height) - 64px), 52vw);
+  aspect-ratio: 3 / 4;
+  flex: none;
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--linen);
+  box-shadow: 0 15px 40px #29202a12;
+}
+.hero-media-frame > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hero-control {
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 14px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+.hero-control:focus-visible { outline-offset: -4px; }
+.hero-control svg {
+  width: 40px;
+  height: 40px;
+  padding: 11px;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  background: #352436b5;
+  transition: opacity .16s;
+}
+.hero-control[data-playing="true"]:not(:focus-visible) svg { opacity: 0; }
+@media (hover: hover) {
+  .hero-control[data-playing="true"]:hover svg { opacity: 1; }
+}
+
+/* Secondary sections share the same paper, type and contrast. */
+.landing #vision { border-block: 1px solid var(--line); }
+.landing .player-badge {
+  padding: 9px 16px;
+  border-radius: 4px;
+  background: #352436d9;
+  text-align: center;
+  width: max-content;
+  max-width: 90%;
+}
+.sample-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.sample-day {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1190px) {
+  .landing .site-header nav { gap: 16px; }
+}
+@media (max-width: 1100px) {
+  .landing { --header-height: 74px; }
+  .landing .header-cta { margin-left: auto; }
+  .landing .menu-toggle {
+    display: block;
+    order: 2;
+    min-height: 44px;
+    color: var(--plum);
+    cursor: pointer;
+  }
+  .landing .site-header nav {
+    display: none;
+    position: absolute;
+    right: 3vw;
+    top: 100%;
+    max-height: calc(100svh - var(--header-height));
+    overflow-y: auto;
+    padding: 10px 24px;
+    background: white;
+    box-shadow: 0 14px 38px #35203322;
+    gap: 3px;
+  }
+  .landing .menu-toggle[aria-expanded="true"] + nav { display: grid; }
+  .landing .site-header nav a { display: flex; align-items: center; min-height: 44px; }
+  .hero-copy .h1 { font-size: 5.3vw; }
+}
+@media (max-width: 780px) {
+  .landing { --header-height: 68px; }
+  .landing .site-header { padding-inline: 4%; gap: 10px; }
+  .landing .site-header .site-logo { height: clamp(30px, 10vw, 44px); }
+  .landing .header-cta .btn { padding: 9px 13px; font-size: 14px; line-height: 18px; }
+  .landing .menu-toggle { font-size: 15px; padding: 6px 1px; }
+  .hero-journal {
+    --hero-height: max(510px, 100vh - var(--header-height));
+    --hero-height: max(510px, 100svh - var(--header-height));
+    flex-direction: column;
+    padding: 14px 0;
+    gap: 17px;
+    background: linear-gradient(var(--linen) 46%, #fff 46%);
+  }
+  .hero-media-frame { order: -1; height: min(calc(var(--hero-height) - 235px), 105vw); }
+  .hero-copy { width: 94%; text-align: center; }
+  .hero-copy .h1 { font-size: clamp(25px, 8vw, 39px); }
+  .hero-copy .desktop-break { display: none; }
+  .hero-copy .mobile-break { display: block; }
+  .hero-copy .lead { font-size: 15px; max-width: 91vw; margin: 10px auto 14px; text-wrap: balance; }
+  .landing .hero-copy .btn { padding: 10px 20px; }
+}
+@media (max-width: 440px) {
+  .sample-days { gap: 4px; }
+  .sample-day { padding-inline: 3px; text-align: center; }
+  .landing .season-text { padding-inline: 10px; overflow-wrap: anywhere; }
+}
+@media (max-width: 370px) {
+  .landing .header-cta .btn { padding: 9px 10px; font-size: 12px; }
+  .landing .site-header .site-logo { height: 28px; }
+}
+@media (max-width: 325px) {
+  .landing .site-header { padding-inline: 3%; }
+  .hero-copy .h1 { font-size: 7.6vw; }
+  .hero-copy .lead { font-size: 14px; }
+}
+
+/* On a phone turned sideways, keep the film and invitation together. */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 520px) {
+  .landing { --header-height: 58px; }
+  .landing .site-header .site-logo { height: 32px; }
+  .hero-journal {
+    --hero-height: max(250px, 100vh - var(--header-height));
+    --hero-height: max(250px, 100svh - var(--header-height));
+    flex-direction: row;
+    gap: 5vw;
+    padding: 10px 0;
+    background: linear-gradient(90deg, #fff 59%, var(--linen) 59%);
+  }
+  .hero-media-frame { order: 0; height: min(calc(var(--hero-height) - 20px), 48vw); }
+  .hero-copy { width: 44vw; text-align: left; }
+  .hero-copy .h1 { font-size: clamp(26px, 9vh, min(5vw, 42px)); }
+  .hero-copy .desktop-break { display: inline; }
+  .hero-copy .mobile-break { display: none; }
+  .hero-copy .lead { max-width: 22em; font-size: 15px; line-height: 1.35; margin: 10px 0 14px; }
+  .landing .hero-copy .btn { padding: 10px 20px; }
+}

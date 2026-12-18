@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LandingNav from "./LandingNav";
 import SeatButton from "./SeatButton";
 
 const navLinks = [
@@ -10,20 +11,15 @@ const navLinks = [
   { href: "/about", label: "About Us" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ collapsible = false }: { collapsible?: boolean }) {
+  const links = navLinks.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>);
   return (
     <header className="site-header">
       <Link href="/" aria-label="At His Table home">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/logo.png" alt="At His Table" style={{ height: 44, width: "auto" }} />
+        <img src="/images/logo.png" alt="At His Table" height={44} className="site-logo" />
       </Link>
-      <nav aria-label="Main">
-        {navLinks.map((l) => (
-          <Link key={l.href} href={l.href}>
-            {l.label}
-          </Link>
-        ))}
-      </nav>
+      {collapsible ? <LandingNav>{links}</LandingNav> : <nav aria-label="Main">{links}</nav>}
       <div className="header-cta">
         <SeatButton />
       </div>

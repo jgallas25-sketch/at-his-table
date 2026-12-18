@@ -78,6 +78,7 @@ img { max-width: 100%; display: block; }
   padding: 14px 4.4%; background: rgba(255, 253, 252, 0.97);
   border-bottom: 1px solid #ecdfe7; backdrop-filter: blur(6px);
 }
+.site-header .site-logo { height: 44px; width: auto; }
 .site-header nav { display: flex; flex-wrap: nowrap; gap: 18px; font-size: 18px; font-weight: 500; }
 .site-header nav a { text-decoration: none; }
 .site-header nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -96,66 +97,6 @@ img { max-width: 100%; display: block; }
   .site-header nav a { white-space: nowrap; }
   .header-cta .sign-in { display: none; }
   .header-cta .btn { min-height: 42px; padding: 0 16px; }
-}
-
-/* ── Hero ───────────────────────────────────────────────── */
-.hero { display: flex; flex-wrap: wrap; background: var(--linen); min-height: min(720px, 88vh); }
-.hero-copy {
-  flex: 1 1 480px; display: flex; flex-direction: column; justify-content: center; gap: 24px;
-  padding: clamp(48px, 7vw, 88px) 5%;
-}
-.hero-photo { flex: 1 1 520px; min-height: 420px; position: relative; }
-.hero-photo img, .hero-photo video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; position: absolute; inset: 0; }
-/* Hero clip: hidden until it actually plays, then rises from a soft haze to full colour. */
-.hero-video { opacity: 0; }
-.hero-video.is-playing { animation: hero-haze 1.6s ease-out both; }
-@keyframes hero-haze {
-  from { opacity: 0.3; filter: saturate(0.55) brightness(1.12) contrast(0.9); }
-  to   { opacity: 1;   filter: none; }
-}
-@media (max-width: 900px) { .hero-photo { order: -1; min-height: 340px; } }
-
-/* Journal layout for the homepage opening. The portrait film stays fully visible. */
-.hero-journal {
-  display: grid;
-  grid-template-columns: 51% 49%;
-  min-height: min(820px, calc(100svh - 82px));
-  background: linear-gradient(90deg, #fffaf9 0 59%, #eee4f0 59% 100%);
-}
-.hero-journal .hero-copy {
-  padding: 48px clamp(34px, 8vw, 116px);
-  gap: 0;
-  align-items: flex-start;
-}
-.hero-journal .h1 {
-  font-size: clamp(50px, 5.35vw, 82px);
-  line-height: .99;
-  letter-spacing: -.035em;
-  max-width: 580px;
-}
-.hero-journal .h1 em { color: #936080; font-weight: 400; }
-.hero-journal .lead { font-size: clamp(18px, 1.45vw, 23px); line-height: 1.5; max-width: 435px; margin: 24px 0 30px; color: #755e71; }
-.hero-journal .btn { border-radius: 999px; background: #825970; font-size: 16px; font-weight: 500; padding: 0 25px; }
-.hero-journal .btn:hover { background: #69415e; }
-.hero-journal .hero-photo { min-width: 0; min-height: 600px; display: flex; align-items: center; justify-content: center; padding: 32px 5%; }
-.hero-journal .hero-media-frame { height: min(720px, calc(100svh - 160px)); aspect-ratio: 3 / 4; max-width: 100%; position: relative; overflow: hidden; border-radius: 6px; box-shadow: 0 16px 48px rgba(80,49,75,.12); background: #eee4f0; }
-.hero-journal .hero-media-frame img, .hero-journal .hero-media-frame video { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.hero-journal .hero-replay { position: absolute; right: 14px; bottom: 14px; z-index: 2; border: 1px solid rgba(255,255,255,.8); border-radius: 999px; padding: 9px 14px; background: rgba(55,30,51,.72); color: white; font: 600 14px var(--font-body); cursor: pointer; }
-.hero-journal .hero-replay:hover { background: rgba(55,30,51,.92); }
-@media (max-width: 900px) {
-  .hero-journal { display: flex; flex-direction: column; min-height: 0; background: linear-gradient(#eee4f0 0 54%, #fffaf9 54%); }
-  .hero-journal .hero-photo { order: -1; min-height: 0; padding: 24px 5% 12px; }
-  .hero-journal .hero-media-frame { width: min(100%, 390px); height: auto; aspect-ratio: 3 / 4; }
-  .hero-journal .hero-copy { padding: 22px 6% 46px; align-items: center; text-align: center; }
-  .hero-journal .h1 { font-size: clamp(38px, 7.6vw, 58px); }
-  .hero-journal .desktop-break { display: none; }
-  .hero-journal .lead { font-size: 17px; margin: 14px 0 18px; }
-}
-@media (max-width: 440px) {
-  .hero-journal .hero-photo { padding-top: 16px; }
-  .hero-journal .hero-media-frame { width: min(100%, 330px); }
-  .hero-journal .h1 { font-size: 38px; }
-  .hero-journal .hero-copy { padding-bottom: 36px; }
 }
 
 /* ── Season cards ───────────────────────────────────────── */
@@ -180,10 +121,6 @@ img { max-width: 100%; display: block; }
 }
 
 /* ── Series ─────────────────────────────────────────────── */
-.series { background: var(--plum-dark); color: var(--linen); }
-.series .display { color: var(--cream); }
-.series .eyebrow { color: var(--clay); }
-.series .lead { color: #e6dad2; }
 .player {
   position: relative; display: block; min-height: 340px; border-radius: 12px; overflow: hidden;
   background: #000;
@@ -248,7 +185,6 @@ img { max-width: 100%; display: block; }
 .sample-banner p { margin: 6px 0 0; }
 .action-row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
 summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; }
-.series summary { color: var(--cream); }
 .more-seasons summary { color: var(--plum); }
 .opt { max-width: 100%; }
 textarea.opt { cursor: text; resize: vertical; }
@@ -257,7 +193,6 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 #check-in, #sunday { scroll-margin-top: 24px; }
 @media (max-width: 760px) {
   section[id] { scroll-margin-top: 125px; }
-  .hero-copy { padding-top: 36px; }
   .phone, .intake-panel { width: calc(100% - 24px); }
   .phone-body { padding: 24px 20px; }
   .chip { white-space: normal; }
@@ -265,7 +200,6 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 @media (max-width: 440px) {
   .phone, .intake-panel { width: 100%; min-height: 100vh; }
   .grid-auto:not(.season-grid) { grid-template-columns: 1fr !important; }
-  .hero-photo { min-height: 290px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

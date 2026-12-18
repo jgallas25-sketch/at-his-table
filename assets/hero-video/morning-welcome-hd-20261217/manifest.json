@@ -1,0 +1,27 @@
+{
+  "output": "public/video/AHT_Morning_Welcome_Silent_24s_1080p.mp4",
+  "size": 13418325,
+  "sha256": "2e857133f6ab6e09b6961015e3327b71f2a9af5e35ae0f680280d301f4f9d1f1",
+  "parts": [
+    "part-000.bin",
+    "part-001.bin",
+    "part-002.bin",
+    "part-003.bin",
+    "part-004.bin",
+    "part-005.bin",
+    "part-006.bin",
+    "part-007.bin",
+    "part-008.bin",
+    "part-009.bin",
+    "part-010.bin",
+    "part-011.bin",
+    "part-012.bin",
+    "part-013.bin",
+    "part-014.bin",
+    "part-015.bin",
+    "part-016.bin",
+    "part-017.bin",
+    "part-018.bin",
+    "part-019.bin"
+  ]
+}

@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const bundle = resolve(root, "assets/hero-video/morning-welcome-20261217");
+const bundle = resolve(root, "assets/hero-video/morning-welcome-hd-20261217");
 const manifest = JSON.parse(await readFile(resolve(bundle, "manifest.json"), "utf8"));
 const output = resolve(root, manifest.output);
 if (!output.startsWith(resolve(root, "public/video") + "/")) {
